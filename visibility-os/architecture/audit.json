@@ -1,0 +1,45 @@
+{
+  "description": "AUDIT rubric. Any existing artefact - a presentation, a draft paper, a proposal - is scored against these dimensions and the Five-Brain Test. The audit reports where it fails, not an overall grade.",
+  "dimensions": [
+    { "id": "evidence_integrity", "label": "Evidence integrity", "weight": 20, "checks": [
+      "Every claim in the artefact is traceable to the project evidence base",
+      "Confidence expressed matches the confidence recorded in Evidence Architecture",
+      "Uncertainty and gaps are visible rather than smoothed away",
+      "Contradictory evidence is not omitted"
+    ]},
+    { "id": "conservation_meaning", "label": "Conservation meaning", "weight": 15, "checks": [
+      "The significance is stated, not left for the reader to infer",
+      "Consequence of inaction is concrete",
+      "Significance does not exceed what the evidence supports"
+    ]},
+    { "id": "decision_relevance", "label": "Decision relevance", "weight": 15, "checks": [
+      "The artefact serves a named decision",
+      "The decision-maker and instrument are identifiable from the artefact",
+      "It arrives inside the decision window"
+    ]},
+    { "id": "audience_psychology", "label": "Audience psychology", "weight": 15, "checks": [
+      "The artefact addresses the audience's incentives, not only the science",
+      "It respects the audience's identity and does not require them to lose face",
+      "It acknowledges the real barriers they face",
+      "It comes from, or names, a messenger they trust"
+    ]},
+    { "id": "message_architecture", "label": "Message architecture", "weight": 10, "checks": [
+      "There is one retained sentence",
+      "Predictable objections are pre-answered",
+      "The narrative survives being retold by someone else"
+    ]},
+    { "id": "five_brain_test", "label": "Five-Brain Test", "weight": 10, "checks": [
+      "Each of the five brains can answer its question from this artefact alone"
+    ]},
+    { "id": "actionability", "label": "Actionability", "weight": 10, "checks": [
+      "There is an ask",
+      "The ask is inside the recipient's power",
+      "The next step is cheap for the recipient to take"
+    ]},
+    { "id": "visibility_objective", "label": "Visibility objective", "weight": 5, "checks": [
+      "The artefact has a stated distribution route",
+      "It is usable by someone else without you present",
+      "It contributes to something that continues without you"
+    ]}
+  ]
+}

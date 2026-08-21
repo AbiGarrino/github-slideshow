@@ -1,0 +1,968 @@
+{
+  "name": "Conservation Visibility OS",
+  "architecture_version": "0.1",
+  "description": "Deterministic state engine for the conservation visibility pathway: Evidence -> Conservation Meaning -> Decision Map -> Audience Psychology -> Message Architecture -> Visibility Assets -> Distribution -> Conversion -> Proof of Influence -> Legacy.",
+  "gate_floor": 0.8,
+  "credit": {
+    "satisfied": 1.0,
+    "partial": 0.5,
+    "empty": 0.0
+  },
+  "stale_factor": 0.6,
+  "gate_priority": 1.5,
+  "blocked_floor": 0.25,
+  "phases": [
+    {
+      "id": "build",
+      "label": "Build",
+      "stages": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "impact",
+      "label": "Impact",
+      "stages": [
+        7,
+        8,
+        9,
+        10
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": 0,
+      "name": "Project Intake",
+      "weight": 4,
+      "depends_on": [],
+      "propagates_to": [
+        1,
+        2,
+        3
+      ],
+      "purpose": "Decide whether this project is one you should personally carry, and fix its boundary before any work accumulates inside it.",
+      "requirements": [
+        {
+          "id": "project_identity",
+          "weight": 20,
+          "label": "Project identity and geographic boundary defined",
+          "prompt": "What exactly is this project, and where does it start and stop on a map?"
+        },
+        {
+          "id": "conservation_target",
+          "weight": 20,
+          "label": "Conservation target named",
+          "prompt": "What species, site or system is the target of this project?"
+        },
+        {
+          "id": "why_now",
+          "weight": 15,
+          "label": "Triggering threat or opportunity stated",
+          "prompt": "Why this project, and why now? What threat or window makes it live?"
+        },
+        {
+          "id": "accountable_outcome",
+          "weight": 20,
+          "label": "Outcome you accept accountability for",
+          "prompt": "What outcome in the world are you willing to be held accountable for here?"
+        },
+        {
+          "id": "scope_refusal",
+          "weight": 15,
+          "label": "Explicit refusal boundary",
+          "prompt": "What adjacent, genuinely worthwhile work will this project explicitly NOT do?"
+        },
+        {
+          "id": "existing_material",
+          "weight": 10,
+          "label": "Existing material inventoried",
+          "prompt": "What already exists: data, reports, photographs, contacts, drafts?"
+        }
+      ],
+      "quality_gate": [
+        {
+          "id": "outcome_is_worldly",
+          "label": "The outcome is a change in the world, not a change in your output"
+        },
+        {
+          "id": "bottleneck_rule",
+          "label": "Passes the bottleneck rule: it materially advances an outcome you want to be accountable for"
+        },
+        {
+          "id": "refusal_is_usable",
+          "label": "The refusal boundary is explicit enough to decline adjacent work with"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Evidence Architecture",
+      "weight": 18,
+      "depends_on": [
+        0
+      ],
+      "propagates_to": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "purpose": "Establish what is actually known, how well it is known, and whether that is sufficient for the decisions it must serve.",
+      "requirements": [
+        {
+          "id": "claims_inventory",
+          "weight": 15,
+          "label": "Core claims inventoried and separated from interpretation",
+          "prompt": "List every claim this project makes. Which are observations and which are interpretations?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "evidence_traceability",
+          "weight": 15,
+          "label": "Each major claim traced to a source",
+          "prompt": "For each major claim: which dataset, specimen, survey or publication supports it?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "uncertainty",
+          "weight": 12,
+          "label": "Uncertainty documented per claim",
+          "prompt": "How confident are you in each claim, and on what basis?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "gaps",
+          "weight": 12,
+          "label": "Evidence gaps made visible",
+          "prompt": "What do you not know that a reasonable critic would ask about?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "contradictions",
+          "weight": 10,
+          "label": "Contradictory evidence acknowledged",
+          "prompt": "What evidence cuts against your position, and how do you handle it?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "sufficiency",
+          "weight": 12,
+          "label": "Sufficiency assessed against intended decisions",
+          "prompt": "Is this evidence sufficient for the specific decisions it must support? Which decisions can it not yet carry?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "reversibility",
+          "weight": 9,
+          "label": "Reversibility test applied",
+          "prompt": "For each pending decision: how reversible is it, and therefore how certain must you be before acting?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "data_provenance",
+          "weight": 10,
+          "label": "Provenance, licensing and sharing status recorded",
+          "prompt": "Where did each dataset come from, who owns it, and what can be shared?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "peer_check",
+          "weight": 5,
+          "label": "Independent check completed",
+          "prompt": "Who other than you has examined this evidence base, and what did they find?",
+          "evidence_sensitive": true
+        }
+      ],
+      "quality_gate": [
+        {
+          "id": "claims_traceable",
+          "label": "Major claims are traceable",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "uncertainty_documented",
+          "label": "Uncertainty has been documented",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "gaps_visible",
+          "label": "Important evidence gaps are visible",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "contradictions_acknowledged",
+          "label": "Contradictory evidence is acknowledged",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "sufficient_for_decisions",
+          "label": "Evidence is sufficient for the intended decisions",
+          "evidence_sensitive": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Conservation Meaning",
+      "weight": 12,
+      "depends_on": [
+        1
+      ],
+      "propagates_to": [
+        3,
+        5,
+        6
+      ],
+      "purpose": "Convert evidence into conservation significance without exceeding what the evidence supports.",
+      "requirements": [
+        {
+          "id": "so_what",
+          "weight": 20,
+          "label": "The 'so what' stated",
+          "prompt": "In one paragraph: what does this evidence mean for conservation?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "threat_assessment",
+          "weight": 15,
+          "label": "Threats characterised",
+          "prompt": "What are the threats, how severe, on what timeline, and how reversible?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "irreplaceability",
+          "weight": 15,
+          "label": "Irreplaceability established",
+          "prompt": "What is lost permanently if this goes? What cannot be recreated elsewhere?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "consequence_of_inaction",
+          "weight": 15,
+          "label": "Consequence of inaction described concretely",
+          "prompt": "Describe the concrete state of this place or species in ten years if nobody acts.",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "consequence_of_action",
+          "weight": 10,
+          "label": "Consequence of action described concretely",
+          "prompt": "Describe the concrete state in ten years if the intervention succeeds.",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "scale",
+          "weight": 10,
+          "label": "Scale of significance identified",
+          "prompt": "Is this locally, nationally or globally significant, and on what basis?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "non_biological_value",
+          "weight": 10,
+          "label": "Non-biological value identified",
+          "prompt": "What cultural, hydrological, economic or ancestral value attaches to this?"
+        },
+        {
+          "id": "meaning_without_jargon",
+          "weight": 5,
+          "label": "Meaning expressible without technical vocabulary",
+          "prompt": "State the significance in language a barangay captain would use.",
+          "evidence_sensitive": true
+        }
+      ],
+      "quality_gate": [
+        {
+          "id": "derived_not_asserted",
+          "label": "Meaning is derived from the evidence, not asserted beyond it",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "inaction_falsifiable",
+          "label": "Consequence of inaction is specific enough to be falsifiable",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "restatable",
+          "label": "A non-specialist can restate why this matters"
+        },
+        {
+          "id": "confidence_respected",
+          "label": "No claim here exceeds the confidence recorded in Evidence Architecture",
+          "evidence_sensitive": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Decision Architecture",
+      "weight": 14,
+      "depends_on": [
+        1,
+        2
+      ],
+      "propagates_to": [
+        4,
+        5,
+        6,
+        8
+      ],
+      "purpose": "Identify the actual decisions, actors and instruments that would change the outcome. Evidence with no decision attached is a paper, not a conservation action.",
+      "requirements": [
+        {
+          "id": "decisions_identified",
+          "weight": 15,
+          "label": "Outcome-changing decisions named",
+          "prompt": "What specific decisions, if made differently, would change the fate of this forest or species?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "decision_owner",
+          "weight": 15,
+          "label": "Authority over each decision identified",
+          "prompt": "Who actually holds authority over each decision? Name the office and the person."
+        },
+        {
+          "id": "instrument",
+          "weight": 15,
+          "label": "Legal or administrative instrument identified",
+          "prompt": "Through what ordinance, permit, plan, budget line or resolution is each decision actually made?"
+        },
+        {
+          "id": "timing",
+          "weight": 12,
+          "label": "Decision windows mapped",
+          "prompt": "When does each decision window open and close?"
+        },
+        {
+          "id": "decision_inputs",
+          "weight": 12,
+          "label": "What each decision-maker needs in order to decide",
+          "prompt": "What does each decision-maker need in hand before they can say yes?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "veto_points",
+          "weight": 10,
+          "label": "Veto points and blockers identified",
+          "prompt": "Who can stop this, and on what grounds?"
+        },
+        {
+          "id": "current_default",
+          "weight": 11,
+          "label": "Default outcome if nobody acts stated",
+          "prompt": "What happens by default if no decision is made?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "feasibility",
+          "weight": 10,
+          "label": "Feasibility and cost assessed",
+          "prompt": "What would each decision cost, and is it administratively feasible?",
+          "evidence_sensitive": true
+        }
+      ],
+      "quality_gate": [
+        {
+          "id": "reachable_owner",
+          "label": "At least one decision has a named, reachable owner"
+        },
+        {
+          "id": "real_instrument",
+          "label": "Every decision is attached to a real instrument, not a wish"
+        },
+        {
+          "id": "default_explicit",
+          "label": "The do-nothing outcome is explicit"
+        },
+        {
+          "id": "evidence_carries_one",
+          "label": "Evidence is sufficient for at least one named decision",
+          "evidence_sensitive": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Audience Psychology",
+      "weight": 10,
+      "depends_on": [
+        3
+      ],
+      "propagates_to": [
+        5,
+        6,
+        7
+      ],
+      "purpose": "Model how each audience actually decides. Humans do not absorb facts and update rationally; they interpret through identity, incentives, relationships, power and norms.",
+      "requirements": [
+        {
+          "id": "priority_audiences",
+          "weight": 15,
+          "label": "Priority audiences identified",
+          "prompt": "Who are the audiences that matter for the named decisions?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "decision_power",
+          "weight": 10,
+          "label": "Decision power assessed",
+          "prompt": "How much power does each audience hold over the decision: decide, influence, block or none?"
+        },
+        {
+          "id": "identity",
+          "weight": 10,
+          "label": "Identity understood",
+          "prompt": "How does each audience see itself, and what would threaten that self-image?"
+        },
+        {
+          "id": "incentives",
+          "weight": 10,
+          "label": "Incentives identified",
+          "prompt": "What is each audience actually rewarded and punished for?"
+        },
+        {
+          "id": "stakes",
+          "weight": 10,
+          "label": "Stakes identified",
+          "prompt": "What does each audience stand to gain or lose here, in their own terms?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "framing",
+          "weight": 10,
+          "label": "Psychological framing identified",
+          "prompt": "What frame does each audience already use for this issue?"
+        },
+        {
+          "id": "friction",
+          "weight": 10,
+          "label": "Friction and barriers identified",
+          "prompt": "What real constraints make acting hard for them: budget, mandate, politics, time?"
+        },
+        {
+          "id": "messenger",
+          "weight": 10,
+          "label": "Trusted messenger identified",
+          "prompt": "Who does each audience already trust on this subject?"
+        },
+        {
+          "id": "agency",
+          "weight": 10,
+          "label": "Agency and action identified",
+          "prompt": "What concrete action is inside each audience's power to take?"
+        },
+        {
+          "id": "prioritisation",
+          "weight": 5,
+          "label": "Audience prioritisation completed",
+          "prompt": "Rank the audiences by leverage. Which two matter most?"
+        }
+      ],
+      "quality_gate": [
+        {
+          "id": "incentive_in_their_terms",
+          "label": "Each priority audience has an incentive stated in their terms, not yours"
+        },
+        {
+          "id": "messenger_not_you",
+          "label": "At least one trusted messenger is a person who is not you"
+        },
+        {
+          "id": "not_just_ignorance",
+          "label": "No audience is described only as needing to understand the science"
+        },
+        {
+          "id": "barriers_are_real",
+          "label": "Barriers are stated as real constraints, not as ignorance or bad faith"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Message Architecture",
+      "weight": 10,
+      "depends_on": [
+        2,
+        4
+      ],
+      "propagates_to": [
+        6,
+        7
+      ],
+      "purpose": "Build messages that carry an ask, respect the evidence, and survive being repeated by someone else.",
+      "requirements": [
+        {
+          "id": "core_message",
+          "weight": 15,
+          "label": "One-sentence core message per priority audience",
+          "prompt": "For each priority audience, what is the single sentence they must retain?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "ask",
+          "weight": 15,
+          "label": "Specific ask stated per audience",
+          "prompt": "What exactly are you asking each audience to do?"
+        },
+        {
+          "id": "evidence_claim_line",
+          "weight": 12,
+          "label": "Evidence/claim line held in every message",
+          "prompt": "In each message, what is presented as observed and what as inferred?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "framing_applied",
+          "weight": 12,
+          "label": "Audience framing applied",
+          "prompt": "How is each message framed for that audience: loss, gain, identity, continuity, feasibility?"
+        },
+        {
+          "id": "proof_points",
+          "weight": 12,
+          "label": "Proof points selected per audience",
+          "prompt": "Which two or three pieces of evidence will actually move each audience?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "objections",
+          "weight": 12,
+          "label": "Predictable objections pre-answered",
+          "prompt": "What will each audience say back, and what is your answer?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "language",
+          "weight": 10,
+          "label": "Language register and translation settled",
+          "prompt": "What language and register does each audience need: English, Filipino, local language, technical, plain?"
+        },
+        {
+          "id": "narrative",
+          "weight": 12,
+          "label": "Narrative spine that survives retelling",
+          "prompt": "What is the story, in an order someone else can retell without your slides?",
+          "evidence_sensitive": true
+        }
+      ],
+      "quality_gate": [
+        {
+          "id": "ask_actionable",
+          "label": "Every message carries an ask a named person can act on"
+        },
+        {
+          "id": "no_overstatement",
+          "label": "No message overstates the confidence recorded in Evidence Architecture",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "traceable_to_audience",
+          "label": "Each message is traceable to an audience profile in Audience Psychology"
+        },
+        {
+          "id": "survives_retelling",
+          "label": "The message survives being repeated inaccurately by someone else"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Visibility Assets",
+      "weight": 12,
+      "depends_on": [
+        5
+      ],
+      "propagates_to": [
+        7,
+        8
+      ],
+      "purpose": "Produce the actual artefacts. The decision-facing asset is the one that converts evidence into a decision.",
+      "requirements": [
+        {
+          "id": "asset_plan",
+          "weight": 15,
+          "label": "Asset set planned against decisions and audiences",
+          "prompt": "Which assets are needed, for which audience, serving which decision?"
+        },
+        {
+          "id": "decision_brief",
+          "weight": 20,
+          "label": "Decision-facing asset produced",
+          "prompt": "Has the decision brief been written, in the decision-maker's own format?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "scientific_output",
+          "weight": 12,
+          "label": "Scientific output produced or in press",
+          "prompt": "What is the peer-reviewed or technical output, and where is it?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "donor_asset",
+          "weight": 10,
+          "label": "Funding asset produced",
+          "prompt": "Is there a funding proposition document a donor could act on?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "community_asset",
+          "weight": 12,
+          "label": "Community-facing asset produced in the right language",
+          "prompt": "What does the community receive, and in what language?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "visual_assets",
+          "weight": 12,
+          "label": "Visual assets produced",
+          "prompt": "Which maps, photographs and figures exist and are cleared for use?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "public_asset",
+          "weight": 9,
+          "label": "Public or media asset produced",
+          "prompt": "What exists that a journalist or the public could use directly?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "version_control",
+          "weight": 10,
+          "label": "Assets versioned and findable by others",
+          "prompt": "Where do the assets live, and can a colleague find the current version without asking you?"
+        }
+      ],
+      "quality_gate": [
+        {
+          "id": "brief_in_their_format",
+          "label": "The decision-facing asset exists and is in the decision-maker's format"
+        },
+        {
+          "id": "evidence_basis_stated",
+          "label": "Every asset states its evidence basis",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "usable_without_you",
+          "label": "At least one asset is usable by someone else without you present"
+        },
+        {
+          "id": "survives_your_laptop",
+          "label": "Assets are stored somewhere that survives your laptop"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Distribution Strategy",
+      "weight": 6,
+      "depends_on": [
+        4,
+        6
+      ],
+      "propagates_to": [
+        8,
+        9
+      ],
+      "purpose": "Get the assets to the people who decide, through routes that do not depend on your personal presence.",
+      "requirements": [
+        {
+          "id": "channels",
+          "weight": 20,
+          "label": "Channel per audience identified",
+          "prompt": "Through what channel does each audience actually receive information?"
+        },
+        {
+          "id": "messenger_route",
+          "weight": 20,
+          "label": "Route through a trusted messenger secured",
+          "prompt": "Which trusted messenger has agreed to carry this, and to whom?"
+        },
+        {
+          "id": "timing_windows",
+          "weight": 15,
+          "label": "Distribution timed to decision windows",
+          "prompt": "When must each asset land relative to the decision window?"
+        },
+        {
+          "id": "gatekeepers",
+          "weight": 15,
+          "label": "Gatekeepers and access paths identified",
+          "prompt": "Who controls access to each decision-maker, and how do you reach them?"
+        },
+        {
+          "id": "repetition",
+          "weight": 10,
+          "label": "Repetition plan set",
+          "prompt": "How many times, and through how many routes, will each audience encounter this?"
+        },
+        {
+          "id": "coalition",
+          "weight": 10,
+          "label": "Coalition partners enlisted",
+          "prompt": "Which organisations will amplify this, and what have they agreed to?"
+        },
+        {
+          "id": "delivery_log",
+          "weight": 10,
+          "label": "Delivery logged",
+          "prompt": "Who received what, on what date, through whom?"
+        }
+      ],
+      "quality_gate": [
+        {
+          "id": "real_route",
+          "label": "Every priority audience has a real delivery route, not a hope"
+        },
+        {
+          "id": "route_without_you",
+          "label": "At least one route does not depend on your personal presence"
+        },
+        {
+          "id": "auditable_log",
+          "label": "Delivery is logged well enough to be audited later"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Conversion / Action",
+      "weight": 6,
+      "depends_on": [
+        3,
+        7
+      ],
+      "propagates_to": [
+        9
+      ],
+      "purpose": "Turn receipt into decision. Make acting the path of least resistance for the person with authority.",
+      "requirements": [
+        {
+          "id": "ask_made",
+          "weight": 20,
+          "label": "Ask delivered to the decision owner",
+          "prompt": "Has the ask actually been made to the named decision-maker, and when?"
+        },
+        {
+          "id": "response_recorded",
+          "weight": 15,
+          "label": "Responses recorded",
+          "prompt": "What did each decision-maker say or do in response?"
+        },
+        {
+          "id": "commitments",
+          "weight": 15,
+          "label": "Commitments obtained and documented",
+          "prompt": "What has anyone actually committed to, in writing?"
+        },
+        {
+          "id": "followup",
+          "weight": 15,
+          "label": "Follow-up loop running",
+          "prompt": "What is the follow-up schedule, and who owns it?"
+        },
+        {
+          "id": "obstacles",
+          "weight": 10,
+          "label": "Obstacles to conversion diagnosed",
+          "prompt": "If they have not acted, is it an evidence, incentive, legitimacy, coordination or power problem?"
+        },
+        {
+          "id": "enabling_support",
+          "weight": 15,
+          "label": "Support provided that makes acting easy",
+          "prompt": "What draft text, data, maps or templates have you handed them so that saying yes is cheap?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "escalation",
+          "weight": 10,
+          "label": "Escalation path defined",
+          "prompt": "If the primary decision-maker does not act, who else can move this?"
+        }
+      ],
+      "quality_gate": [
+        {
+          "id": "ask_delivered",
+          "label": "At least one ask has been delivered to a named decision-maker"
+        },
+        {
+          "id": "nonresponse_is_data",
+          "label": "Non-response is treated as diagnostic information, not as personal failure"
+        },
+        {
+          "id": "least_resistance_explicit",
+          "label": "The path of least resistance for the decision-maker has been made explicit"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Influence Tracking",
+      "weight": 4,
+      "depends_on": [
+        8
+      ],
+      "propagates_to": [
+        10
+      ],
+      "purpose": "Record what actually changed, honestly, including what did not.",
+      "requirements": [
+        {
+          "id": "indicators",
+          "weight": 20,
+          "label": "Influence indicators defined in advance",
+          "prompt": "What would count as evidence that this work changed something? Define it before the outcome is known."
+        },
+        {
+          "id": "baseline",
+          "weight": 20,
+          "label": "Baseline recorded",
+          "prompt": "What was the state of the indicator before you began?"
+        },
+        {
+          "id": "evidence_of_use",
+          "weight": 20,
+          "label": "Evidence of use collected",
+          "prompt": "Where has this work been cited, adopted, budgeted or written into a plan?"
+        },
+        {
+          "id": "attribution",
+          "weight": 15,
+          "label": "Attribution assessed honestly",
+          "prompt": "What did you contribute versus cause? What would have happened anyway?"
+        },
+        {
+          "id": "negative_results",
+          "weight": 15,
+          "label": "Non-effects and failures recorded",
+          "prompt": "What did not work, and what did you learn from it?"
+        },
+        {
+          "id": "review_cadence",
+          "weight": 10,
+          "label": "Review cadence set",
+          "prompt": "How often will this be reviewed, and by whom?"
+        }
+      ],
+      "quality_gate": [
+        {
+          "id": "indicators_predefined",
+          "label": "Indicators were defined before the outcome was known"
+        },
+        {
+          "id": "contribution_vs_causation",
+          "label": "Claims of influence distinguish contribution from causation"
+        },
+        {
+          "id": "failures_retained",
+          "label": "Failures are recorded, not quietly dropped"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Legacy / Compounding",
+      "weight": 4,
+      "depends_on": [
+        1,
+        6
+      ],
+      "propagates_to": [],
+      "purpose": "Convert knowledge into system, expertise into protocol, relationship into institution. The objective is not to be indispensable; it is to become unnecessary.",
+      "requirements": [
+        {
+          "id": "documented_method",
+          "weight": 20,
+          "label": "Method documented so someone else can repeat it",
+          "prompt": "Could a competent stranger repeat this work from the documentation alone?"
+        },
+        {
+          "id": "data_infrastructure",
+          "weight": 18,
+          "label": "Data placed in durable infrastructure",
+          "prompt": "Where does the data live so that it outlives this project and your involvement?",
+          "evidence_sensitive": true
+        },
+        {
+          "id": "trained_people",
+          "weight": 18,
+          "label": "People trained who can do this without you",
+          "prompt": "Who has been trained, and what can they now do unsupervised?"
+        },
+        {
+          "id": "institutional_home",
+          "weight": 16,
+          "label": "Institutional or community home identified",
+          "prompt": "Which institution or community carries this forward, and have they accepted it?"
+        },
+        {
+          "id": "succession",
+          "weight": 14,
+          "label": "Succession stated",
+          "prompt": "If you stopped tomorrow, who continues, and do they know it?"
+        },
+        {
+          "id": "single_point_check",
+          "weight": 14,
+          "label": "Single-point-of-failure audit passed",
+          "prompt": "What in this project still depends on you personally remembering, approving or doing something?"
+        }
+      ],
+      "quality_gate": [
+        {
+          "id": "survives_your_absence",
+          "label": "Something in this project continues if you disappear for a year"
+        },
+        {
+          "id": "another_operator",
+          "label": "At least one other person can operate the core method"
+        },
+        {
+          "id": "no_head_only_knowledge",
+          "label": "No critical knowledge exists only in your head or on your laptop"
+        }
+      ]
+    }
+  ],
+  "five_brain_test": {
+    "provenance": "reconstructed",
+    "note": "The Five-Brain Test is referenced in the source conversation but its definition fell on pages that exported blank. These five lenses are a reconstruction consistent with the rest of the architecture. Replace them with the original wording when it is recovered - edit this block only, nothing else depends on the specific wording.",
+    "brains": [
+      {
+        "id": "scientific",
+        "label": "Scientific brain",
+        "question": "Is this defensible, and does it state its uncertainty?"
+      },
+      {
+        "id": "decision_maker",
+        "label": "Decision-maker brain",
+        "question": "What am I being asked to do, and can I actually do it?"
+      },
+      {
+        "id": "community",
+        "label": "Community brain",
+        "question": "Does this respect us, and does it serve us?"
+      },
+      {
+        "id": "funder",
+        "label": "Funder brain",
+        "question": "What does my money change?"
+      },
+      {
+        "id": "public",
+        "label": "Public brain",
+        "question": "Why should I care, and will I remember this tomorrow?"
+      }
+    ]
+  }
+}
