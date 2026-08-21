@@ -1,0 +1,80 @@
+{
+  "description": "Preflight contracts for GENERATE. An output is only produced when its required requirements are satisfied, its required quality gates pass, and its extra inputs are answered. Otherwise the OS refuses and asks the minimum number of structural questions.",
+  "outputs": [
+    {
+      "id": "decision_brief",
+      "label": "Decision brief",
+      "produces": "A two-page brief addressed to the actor with authority over one named decision.",
+      "requires": ["2.so_what", "3.decisions_identified", "3.decision_owner", "3.instrument", "3.decision_inputs", "4.priority_audiences", "4.agency", "5.ask", "5.proof_points"],
+      "requires_gates": [1, 3],
+      "extra_inputs": []
+    },
+    {
+      "id": "donor_package",
+      "label": "Donor package",
+      "produces": "Funding proposition, evidence summary, budget rationale and measurable outcomes.",
+      "requires": ["1.sufficiency", "2.so_what", "2.consequence_of_inaction", "4.priority_audiences", "4.incentives", "5.ask", "5.core_message"],
+      "requires_gates": [1],
+      "extra_inputs": [
+        { "id": "funding_proposition", "question": "What specifically would new funding enable that is not currently possible?" },
+        { "id": "funding_amount", "question": "What amount is being requested, and over what period?" }
+      ]
+    },
+    {
+      "id": "policy_note",
+      "label": "Policy note",
+      "produces": "Short note framed to an instrument: ordinance, plan, permit condition or budget line.",
+      "requires": ["2.so_what", "3.decisions_identified", "3.instrument", "3.timing", "3.feasibility", "5.objections"],
+      "requires_gates": [1, 3],
+      "extra_inputs": []
+    },
+    {
+      "id": "conference_presentation",
+      "label": "Conference presentation",
+      "produces": "Talk structure, slide outline and the single retained sentence.",
+      "requires": ["1.claims_inventory", "1.uncertainty", "2.so_what", "5.narrative", "5.core_message"],
+      "requires_gates": [1],
+      "extra_inputs": [
+        { "id": "audience_venue", "question": "Which venue and audience, and how long is the slot?" }
+      ]
+    },
+    {
+      "id": "community_material",
+      "label": "Community material",
+      "produces": "Community-facing material in the appropriate language, framed around local stakes and agency.",
+      "requires": ["2.non_biological_value", "2.meaning_without_jargon", "4.identity", "4.stakes", "4.messenger", "4.agency", "5.language"],
+      "requires_gates": [4],
+      "extra_inputs": [
+        { "id": "community_named", "question": "Which specific community, and what language and register do they use?" }
+      ]
+    },
+    {
+      "id": "scientific_paper",
+      "label": "Scientific output",
+      "produces": "Manuscript skeleton with claims, evidence, uncertainty and limitations mapped.",
+      "requires": ["1.claims_inventory", "1.evidence_traceability", "1.uncertainty", "1.gaps", "1.contradictions", "1.data_provenance"],
+      "requires_gates": [1],
+      "extra_inputs": [
+        { "id": "target_journal", "question": "Which journal or outlet, and what is its scope constraint?" }
+      ]
+    },
+    {
+      "id": "influence_tracker",
+      "label": "Influence tracking sheet",
+      "produces": "Indicator sheet with baselines, evidence-of-use log and attribution notes.",
+      "requires": ["9.indicators", "9.baseline"],
+      "requires_gates": [],
+      "extra_inputs": []
+    },
+    {
+      "id": "legacy_pack",
+      "label": "Legacy pack",
+      "produces": "Method documentation, data handover, training notes and succession statement.",
+      "requires": ["10.documented_method", "10.data_infrastructure", "10.institutional_home", "10.succession"],
+      "requires_gates": [],
+      "extra_inputs": [
+        { "id": "successor", "question": "Who is the named successor or receiving institution?" }
+      ]
+    }
+  ]
+}
